@@ -99,9 +99,9 @@
       copter = {
         x: 20,
         y: COPTER_Y,
-        w: 58,
-        h: 24,
-        dir: 1,        // 1=right, -1=left
+        w: 76,
+        h: 32,
+        dir: 1,
         rotorAngle: 0,
       };
       wagon = {
@@ -186,57 +186,105 @@
     }
 
     function drawMiniCopter(cx, cy) {
-      fillRect(cx - 7, cy - 3, 14, 5, DKGRAY);
-      fillRect(cx - 2, cy - 6, 4, 3, DKGRAY);
-      fillRect(cx - 10, cy - 7, 20, 1, GRAY);
+      // Tiny Airwolf silhouette
+      fillRect(cx - 9, cy - 2, 18, 5,  '#1a1a1a');
+      fillRect(cx - 4, cy - 6, 8,  5,  '#1c1c1c');
+      fillRect(cx - 4, cy - 4, 3,  3,  '#1a3828');
+      fillRect(cx - 13, cy - 8, 26, 1, '#333');
+      fillRect(cx - 9, cy + 2, 18, 2,  '#2e2e2e');
     }
 
     function drawCopter(c) {
       const x = c.x;
       const y = c.y;
-      const flip = c.dir === -1;
 
-      ctx.save();
-      if (flip) {
-        ctx.translate(s(x + c.w / 2), 0);
-        ctx.scale(-1, 1);
-        ctx.translate(-s(x + c.w / 2), 0);
-      }
+      // Tail rotor — vertical spinning disc at far left
+      fillRect(x,    y+5,  2, 22, '#3a3a3a');
+      fillRect(x,    y+13, 5, 5,  '#222');
 
-      // tail boom
-      fillRect(x + 42, y + 10, 16, 5, DKGRAY);
-      // tail rotor
-      fillRect(x + 56, y + 6, 2, 13, GRAY);
+      // Tail boom
+      fillRect(x+3,  y+12, 24, 4, '#111');
+      fillRect(x+3,  y+16, 24, 4, '#1a1a1a');
 
-      // fuselage
-      fillRect(x + 4, y + 6, 42, 16, DKGRAY);
+      // Horizontal stabilizer fins
+      fillRect(x+5,  y+9,  13, 3, '#303030');
+      fillRect(x+5,  y+20, 13, 3, '#303030');
 
-      // cockpit bubble (lighter)
-      fillRect(x + 4, y + 8, 20, 12, '#4488cc');
-      fillRect(x + 6, y + 10, 16, 8, '#66aaee');
+      // Main fuselage — lower hull
+      fillRect(x+22, y+13, 48, 16, '#0d0d0d');
 
-      // skids
-      fillRect(x + 6, y + 22, 34, 2, GRAY);
-      fillRect(x + 8, y + 20, 3, 4, GRAY);
-      fillRect(x + 34, y + 20, 3, 4, GRAY);
+      // Main fuselage — upper body
+      fillRect(x+26, y+7,  44, 16, '#1a1a1a');
 
-      // main rotor (animated)
-      const rx = x + 22;
-      const ry = y + 5;
-      const ra = c.rotorAngle;
-      const rLen = 28;
-      ctx.strokeStyle = GRAY;
-      ctx.lineWidth = s(1.5);
+      // Panel line along waterline
+      fillRect(x+26, y+15, 44, 1,  '#262626');
+
+      // Engine housing — Airwolf's distinctive top hump
+      fillRect(x+28, y+1,  26, 12, '#1c1c1c');
+      fillRect(x+30, y+0,  22, 5,  '#252525');
+
+      // Engine intake scoops (dark openings)
+      fillRect(x+28, y+3,  6,  5,  '#060606');
+      fillRect(x+48, y+3,  6,  5,  '#060606');
+
+      // Exhaust nozzles
+      fillRect(x+44, y+0,  4,  3,  '#404040');
+      fillRect(x+50, y+0,  4,  3,  '#404040');
+
+      // Cockpit glazing — dark tinted green, Airwolf signature
+      fillRect(x+52, y+7,  16, 15, '#1a3828');
+      fillRect(x+53, y+8,  14, 7,  '#245038');
+      fillRect(x+53, y+8,  4,  13, '#122a1e');
+
+      // Cockpit frames
+      fillRect(x+52, y+7,  2,  15, '#0a0a0a');
+      fillRect(x+52, y+7,  16, 2,  '#0a0a0a');
+      fillRect(x+52, y+20, 16, 2,  '#0a0a0a');
+      fillRect(x+64, y+7,  4,  15, '#141414');
+
+      // Nose — tapered progressive steps
+      fillRect(x+66, y+9,  8,  13, '#1a1a1a');
+      fillRect(x+68, y+10, 6,  11, '#111');
+      fillRect(x+70, y+11, 5,  9,  '#0d0d0d');
+      fillRect(x+72, y+12, 3,  7,  '#090909');
+      fillRect(x+74, y+14, 2,  4,  '#050505');
+
+      // Stub wings / weapons pylons
+      fillRect(x+30, y+23, 22, 4,  '#181818');
+      fillRect(x+34, y+27, 16, 5,  '#111');
+
+      // Missile tips
+      fillRect(x+34, y+31, 4,  2,  '#3a3a3a');
+      fillRect(x+40, y+31, 4,  2,  '#3a3a3a');
+      fillRect(x+46, y+31, 4,  2,  '#3a3a3a');
+
+      // Landing skids
+      fillRect(x+24, y+27, 40, 3,  '#2e2e2e');
+      fillRect(x+28, y+23, 3,  6,  '#252525');
+      fillRect(x+58, y+23, 3,  6,  '#252525');
+
+      // Main rotor — two blades, thicker for drama
+      const rx  = x + 40;
+      const ry  = y + 2;
+      const ra  = c.rotorAngle;
+      const rL  = 36;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = '#2a2a2a';
+      ctx.lineWidth   = s(3);
       ctx.beginPath();
-      ctx.moveTo(s(rx - Math.cos(ra) * rLen / 2), s(ry));
-      ctx.lineTo(s(rx + Math.cos(ra) * rLen / 2), s(ry));
+      ctx.moveTo(s(rx - Math.cos(ra) * rL / 2), s(ry));
+      ctx.lineTo(s(rx + Math.cos(ra) * rL / 2), s(ry));
       ctx.stroke();
+      ctx.strokeStyle = '#333';
+      ctx.lineWidth   = s(2);
       ctx.beginPath();
-      ctx.moveTo(s(rx - Math.cos(ra + Math.PI/2) * rLen / 2), s(ry));
-      ctx.lineTo(s(rx + Math.cos(ra + Math.PI/2) * rLen / 2), s(ry));
+      ctx.moveTo(s(rx - Math.cos(ra + Math.PI / 2) * rL / 2), s(ry));
+      ctx.lineTo(s(rx + Math.cos(ra + Math.PI / 2) * rL / 2), s(ry));
       ctx.stroke();
+      ctx.lineCap = 'butt';
 
-      ctx.restore();
+      // Rotor hub
+      fillRect(rx - 3, ry - 2, 6, 5, '#333');
     }
 
     function drawWagon(w) {
@@ -345,7 +393,7 @@
       drawWagon({ x: BASE_W / 2 - WAGON_W / 2, y: WAGON_Y, w: WAGON_W, h: WAGON_H });
 
       // demo copter
-      const dc = { x: titleCopterX, y: COPTER_Y, w: 58, h: 24, dir: 1, rotorAngle: titleFrame * 0.25 };
+      const dc = { x: titleCopterX, y: COPTER_Y, w: 76, h: 32, dir: 1, rotorAngle: titleFrame * 0.25 };
       drawCopter(dc);
 
       // title text
@@ -508,10 +556,8 @@
     // --- drop ---
     function dropStuntman() {
       if (state !== 'playing' || stuntman) return;
-      const cx = copter.dir === 1
-        ? copter.x + copter.w * 0.45
-        : copter.x + copter.w * 0.55;
-      const cy = copter.y + copter.h;
+      const cx = copter.x + 38;   // belly of fuselage
+      const cy = copter.y + 27;   // below skids
       stuntman = {
         x: cx - STUNT_W / 2,
         y: cy,
@@ -573,9 +619,7 @@
 
         // aim guide — subtle vertical dotted line from copter drop point
         if (!stuntman) {
-          const dropX = copter.dir === 1
-            ? copter.x + copter.w * 0.45
-            : copter.x + copter.w * 0.55;
+          const dropX = copter.x + 38;
           ctx.setLineDash([s(3), s(5)]);
           ctx.strokeStyle = 'rgba(255,255,255,0.18)';
           ctx.lineWidth = s(1);
